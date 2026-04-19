@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light theme defaults (mapped from the Tailwind CDN config you shared). */
+  --background: #faf9f4;
+  --on-background: #1b1c19;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colors */
+  --color-tertiary-fixed: #fed9e7;
+  --color-surface-container: #efeee9;
+  --color-on-primary-fixed: #121f0d;
+  --color-surface-dim: #dbdad5;
+  --color-on-secondary-fixed-variant: #52452b;
+  --color-on-surface-variant: #444841;
+  --color-on-tertiary-fixed: #2a151f;
+  --color-on-error: #ffffff;
+  --color-on-error-container: #93000a;
+  --color-primary-container: #4e5d46;
+  --color-on-primary: #ffffff;
+  --color-secondary-fixed-dim: #d8c4a2;
+  --color-on-tertiary-container: #ebc6d4;
+  --color-on-surface: #1b1c19;
+  --color-on-tertiary-fixed-variant: #5a3f4b;
+  --color-error: #ba1a1a;
+  --color-surface-container-highest: #e3e3de;
+  --color-on-tertiary: #ffffff;
+  --color-secondary-container: #f2ddba;
+  --color-on-primary-fixed-variant: #3c4b35;
+  --color-surface-bright: #faf9f4;
+  --color-surface: #faf9f4;
+  --color-tertiary-container: #6d515d;
+  --color-inverse-primary: #bbccaf;
+  --color-surface-container-lowest: #ffffff;
+  --color-secondary-fixed: #f5e0bd;
+  --color-background: #faf9f4;
+  --color-inverse-surface: #30312e;
+  --color-secondary: #6b5c41;
+  --color-surface-container-low: #f5f4ef;
+  --color-surface-tint: #54634b;
+  --color-tertiary-fixed-dim: #e1bdcb;
+  --color-inverse-on-surface: #f2f1ec;
+  --color-primary-fixed: #d7e8ca;
+  --color-surface-container-high: #e9e8e3;
+  --color-primary-fixed-dim: #bbccaf;
+  --color-error-container: #ffdad6;
+  --color-on-secondary-fixed: #241a05;
+  --color-outline: #757870;
+  --color-on-secondary-container: #706145;
+  --color-on-secondary: #ffffff;
+  --color-tertiary: #543a46;
+  --color-on-background: #1b1c19;
+  --color-surface-variant: #e3e3de;
+  --color-on-primary-container: #c4d5b8;
+  --color-primary: #374530;
+  --color-outline-variant: #c5c8be;
+
+  /* Fonts (provided by next/font in app/layout.tsx) */
+  --font-headline: var(--font-noto-serif);
+  --font-body: var(--font-plus-jakarta);
+  --font-label: var(--font-plus-jakarta);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Material symbols defaults */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--on-background);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-headline), ui-serif, serif;
 }
