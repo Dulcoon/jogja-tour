@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
 
   // Close the mobile menu when switching to desktop widths.
   useEffect(() => {
@@ -13,6 +14,33 @@ export default function Navbar() {
     };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // Update active section on scroll
+  useEffect(() => {
+    const sections = ["home", "about", "destinations", "gallery"];
+    const observerOptions = {
+      root: null,
+      rootMargin: "-25% 0px -65% 0px", // Trigger when section is in the middle-top of the viewport
+      threshold: 0,
+    };
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    sections.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -27,25 +55,41 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center space-x-8">
           <Link
-            className="text-stone-900 dark:text-stone-50 border-b-2 border-stone-800 dark:border-stone-200 pb-1 font-label"
-            href="/#tours"
+            className={`font-label pb-1 transition-all ${
+              activeSection === "home"
+                ? "text-stone-900 dark:text-stone-50 border-b-2 border-stone-800 dark:border-stone-200"
+                : "text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200"
+            }`}
+            href="/#home"
           >
-            Tours
+            Explore
           </Link>
           <Link
-            className="text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 transition-colors font-label"
+            className={`font-label pb-1 transition-all ${
+              activeSection === "destinations"
+                ? "text-stone-900 dark:text-stone-50 border-b-2 border-stone-800 dark:border-stone-200"
+                : "text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200"
+            }`}
             href="/#destinations"
           >
             Destinations
           </Link>
           <Link
-            className="text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 transition-colors font-label"
+            className={`font-label pb-1 transition-all ${
+              activeSection === "gallery"
+                ? "text-stone-900 dark:text-stone-50 border-b-2 border-stone-800 dark:border-stone-200"
+                : "text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200"
+            }`}
             href="/#gallery"
           >
             Gallery
           </Link>
           <Link
-            className="text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200 transition-colors font-label"
+            className={`font-label pb-1 transition-all ${
+              activeSection === "about"
+                ? "text-stone-900 dark:text-stone-50 border-b-2 border-stone-800 dark:border-stone-200"
+                : "text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200"
+            }`}
             href="/#about"
           >
             About Us
@@ -85,28 +129,44 @@ export default function Navbar() {
         <div className="px-8 md:px-24 pb-6 max-w-screen-2xl mx-auto">
           <div className="flex flex-col gap-3 pt-2">
             <Link
-              className="font-label text-stone-900 dark:text-stone-50 py-2"
-              href="/#tours"
+              className={`font-label py-2 transition-colors ${
+                activeSection === "home"
+                  ? "text-primary font-bold"
+                  : "text-stone-900 dark:text-stone-50"
+              }`}
+              href="/#home"
               onClick={() => setOpen(false)}
             >
-              Tours
+              Explore
             </Link>
             <Link
-              className="font-label text-stone-900 dark:text-stone-50 py-2"
+              className={`font-label py-2 transition-colors ${
+                activeSection === "destinations"
+                  ? "text-primary font-bold"
+                  : "text-stone-900 dark:text-stone-50"
+              }`}
               href="/#destinations"
               onClick={() => setOpen(false)}
             >
               Destinations
             </Link>
             <Link
-              className="font-label text-stone-900 dark:text-stone-50 py-2"
+              className={`font-label py-2 transition-colors ${
+                activeSection === "gallery"
+                  ? "text-primary font-bold"
+                  : "text-stone-900 dark:text-stone-50"
+              }`}
               href="/#gallery"
               onClick={() => setOpen(false)}
             >
               Gallery
             </Link>
             <Link
-              className="font-label text-stone-900 dark:text-stone-50 py-2"
+              className={`font-label py-2 transition-colors ${
+                activeSection === "about"
+                  ? "text-primary font-bold"
+                  : "text-stone-900 dark:text-stone-50"
+              }`}
               href="/#about"
               onClick={() => setOpen(false)}
             >

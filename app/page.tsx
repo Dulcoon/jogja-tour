@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-start overflow-hidden pt-24">
+      <section id="home" className="relative min-h-screen flex items-center justify-start overflow-hidden pt-24">
         <div className="absolute inset-0 z-0">
           <img
             alt="Borobudur Sunrise"
